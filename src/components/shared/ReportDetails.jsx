@@ -13,6 +13,7 @@ import {
   FaUser,
 } from "react-icons/fa";
 import ReportSidebar from "../homePage/reports/ReportSidebar";
+import ReportComments from "./ReportComments";
 
 const ReportDetails = ({ report }) => {
   const priorityColors = {
@@ -260,13 +261,16 @@ const ReportDetails = ({ report }) => {
                   </span>
                 </button>
               </div>
+              <ReportComments reportId={report._id} />
             </div>
-
+            
             <div className="lg:col-span-5">
               <div className="lg:sticky lg:top-6">
                 <ReportSidebar report={report} />
               </div>
             </div>
+
+            
 
           </div>
         </div>
