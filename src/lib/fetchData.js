@@ -52,5 +52,47 @@ export const getNotifications = async(userId)=>{
  return data;
 }
 
+export const getAnnouncements = async () => {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/announcements`);
+    const data = await res.json();
+    return data;
+}
+
+export const createAnnouncement = async (announcement) => {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/announcements`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(announcement),
+    });
+
+    const data = await res.json();
+    return data;
+}
+
+export const updateAnnouncement = async (id, announcement) => {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/announcements/${id}`, {
+        method: "PATCH",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(announcement),
+    });
+
+    const data = await res.json();
+    return data;
+}
+
+export const deleteAnnouncement = async (id) => {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/announcements/${id}`, {
+        method: "DELETE",
+    });
+
+    const data = await res.json();
+    return data;
+}
+
+
 
 
