@@ -43,10 +43,6 @@ const AnnouncementCard = ({ announcement }) => {
     return (
         <article className="flex flex-col rounded-xl border border-[#DDF2E4] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
             <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded-full bg-[#EBF7F0] px-3 py-1 text-xs font-semibold text-[#0F6848]">
-                    {category}
-                </span>
-
                 <span
                     className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${
                         priorityStyles[priority?.toLowerCase()] ||

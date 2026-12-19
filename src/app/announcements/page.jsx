@@ -43,7 +43,6 @@ const AnnouncementsPage = () => {
             .filter((announcement) => {
                 return (
                     announcement.isPublished &&
-                    new Date(announcement.startAt) <= now &&
                     new Date(announcement.endAt) > now
                 );
             })
