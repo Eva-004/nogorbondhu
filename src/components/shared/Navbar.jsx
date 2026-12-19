@@ -1,4 +1,6 @@
+
 'use client'
+
 import Link from 'next/link';
 import { Button, Dropdown, Label } from "@heroui/react";
 import { RiArrowDropDownLine } from 'react-icons/ri';
@@ -14,18 +16,20 @@ const Navbar = () => {
     const router = useRouter();
     const userData = authClient.useSession();
     const user = userData?.data?.user;
-    console.log(user);
     const pathName = usePathname();
+
     if (pathName.includes("dashboard")) {
         return null;
     }
+
     const handleLogOut = async () => {
         await authClient.signOut();
-        toast.success('Logout successfully!')
-        router.push('/login')
-    }
+        toast.success('Logout successfully!');
+        router.push('/login');
+    };
+
     return (
-        <div className='bg-[#F0FDF4]  shadow-sm'>
+        <div className='bg-[#F0FDF4] shadow-sm'>
             <div className="navbar w-11/12 mx-auto">
                 <div className="navbar-start">
                     <div className="dropdown">
@@ -67,21 +71,16 @@ const Navbar = () => {
                                     Reports
                                 </NavLink>
                             </li>
-
-                            <li>
-                                <NavLink href="/services">
-                                    Public Services
-                                </NavLink>
-                            </li>
                             <li>
                                 <NavLink href="/announcements">
-                                    Public Announcements
+                                   Announcements
                                 </NavLink>
                             </li>
                             <li>
                                 <NavLink href="/about">About</NavLink>
                             </li>
-                            {!user &&
+
+                            {!user && (
                                 <li className="mt-2 pt-2 border-t border-base-200 sm:hidden">
                                     <Link
                                         href="/login"
@@ -90,19 +89,29 @@ const Navbar = () => {
                                         Login <FaArrowRight />
                                     </Link>
                                 </li>
-                            }
+                            )}
                         </ul>
                     </div>
 
                     <div className="flex sm:gap-2 items-center">
-                        <Image src={'/images/logo.jpeg'} alt="logo" width={40} height={40} className="object-cover" />
-                        <Link href={'/'} className="btn btn-ghost text-[16px] sm:text-xl text-[#047857] font-semibold">NogorBondhu</Link>
+                        <Image
+                            src={'/images/logo.jpeg'}
+                            alt="logo"
+                            width={40}
+                            height={40}
+                            className="object-cover"
+                        />
+                        <Link
+                            href={'/'}
+                            className="btn btn-ghost text-[16px] sm:text-xl text-[#047857] font-semibold"
+                        >
+                            NogorBondhu
+                        </Link>
                     </div>
-
                 </div>
 
                 <div className="navbar-center hidden md:flex">
-                    <ul className="menu menu-horizontal px-1 text-[ #475569]">
+                    <ul className="menu menu-horizontal px-1 text-[#475569]">
                         <li className='hover:bg-[#059669] hover:text-white hover:font-bold'>
                             <NavLink href="/">Home</NavLink>
                         </li>
@@ -110,60 +119,44 @@ const Navbar = () => {
                         <li>
                             <Dropdown>
                                 <Dropdown.Trigger className='hover:bg-[#059669] hover:text-white text-black hover:font-bold'>
-                                    <span>Reports</span><RiArrowDropDownLine size={24} />
+                                    <span>Reports</span>
+                                    <RiArrowDropDownLine size={24} />
                                 </Dropdown.Trigger>
                                 <Dropdown.Popover>
-                                    <Dropdown.Menu onAction={(key) => {
-                                        if (key === "report-problem") {
-                                            router.push("/report-problem");
-                                        }
+                                    <Dropdown.Menu
+                                        onAction={(key) => {
+                                            if (key === "report-problem") {
+                                                router.push("/report-problem");
+                                            }
 
-                                        if (key === "reports") {
-                                            router.push("/reports");
-                                        }
-                                    }}>
+                                            if (key === "reports") {
+                                                router.push("/reports");
+                                            }
+                                        }}
+                                    >
                                         <Dropdown.Item id="report-problem">
-                                            <Label><NavLink href="/report-problem">
-                                                Report a Public Problem
-                                            </NavLink></Label>
+                                            <Label>
+                                                <NavLink href="/report-problem">
+                                                    Report a Public Problem
+                                                </NavLink>
+                                            </Label>
                                         </Dropdown.Item>
                                         <Dropdown.Item id="reports">
-                                            <Label><NavLink href="/reports">
-                                                Reports
-                                            </NavLink></Label>
+                                            <Label>
+                                                <NavLink href="/reports">
+                                                    Reports
+                                                </NavLink>
+                                            </Label>
                                         </Dropdown.Item>
                                     </Dropdown.Menu>
                                 </Dropdown.Popover>
                             </Dropdown>
                         </li>
 
-                        <li>
-                            <Dropdown>
-                                <Dropdown.Trigger className='hover:bg-[#059669] hover:text-white text-black hover:font-bold'>
-                                    <span>Public Services</span><RiArrowDropDownLine size={24} />
-                                </Dropdown.Trigger>
-                                <Dropdown.Popover>
-                                    <Dropdown.Menu
-                                        onAction={(key) => {
-                                            if (key === "services") {
-                                                router.push("/services");
-                                            }
-
-                                            if (key === "announcements") {
-                                                router.push("/announcements");
-                                            }
-                                        }}
-                                    >
-                                        <Dropdown.Item id="services">
-                                            Services
-                                        </Dropdown.Item>
-
-                                        <Dropdown.Item id="announcements">
-                                            Announcements
-                                        </Dropdown.Item>
-                                    </Dropdown.Menu>
-                                </Dropdown.Popover>
-                            </Dropdown>
+                        <li className='hover:bg-[#059669] hover:text-white hover:font-bold'>
+                            <NavLink href="/announcements">
+                                Announcements
+                            </NavLink>
                         </li>
 
                         <li className='hover:bg-[#059669] hover:text-white hover:font-bold'>
@@ -172,23 +165,30 @@ const Navbar = () => {
                     </ul>
                 </div>
 
-                {!user &&
+                {!user && (
                     <div className="navbar-end hidden sm:flex">
-                        <Link href="/login" className="btn bg-gradient-to-r from-[#059669] to-[#047857] text-white font-bold hover:shadow-2xl hover:zoom-90">
+                        <Link
+                            href="/login"
+                            className="btn bg-gradient-to-r from-[#059669] to-[#047857] text-white font-bold hover:shadow-2xl hover:zoom-90"
+                        >
                             Login <FaArrowRight />
                         </Link>
                     </div>
-                }
-                {user &&
-                    <div className="navbar-end  flex gap-3">
+                )}
 
-                        <ProfileDropdown handleLogOut={handleLogOut} image={user?.image} name={user?.name} email={user?.email} role={user?.role}></ProfileDropdown>
-
-
+                {user && (
+                    <div className="navbar-end flex gap-3">
+                        <ProfileDropdown
+                            handleLogOut={handleLogOut}
+                            image={user?.image}
+                            name={user?.name}
+                            email={user?.email}
+                            role={user?.role}
+                        />
                     </div>
-                }
+                )}
             </div>
-        </div >
+        </div>
     );
 };
 

@@ -61,7 +61,6 @@ const LocationSelector = ({
     const showField = (field) => {
         const levels = [
             "area",
-            "locality",
             "upazila",
             "district",
             "division",
@@ -84,7 +83,6 @@ const LocationSelector = ({
                     className="w-full rounded-lg border border-[#9BD3B6] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#0F6848]"
                 >
                     <option value="area">Specific Area</option>
-                    <option value="locality">Locality</option>
                     <option value="upazila">Upazila</option>
                     <option value="district">District</option>
                     <option value="division">Division</option>
@@ -159,22 +157,6 @@ const LocationSelector = ({
                                     </option>
                                 ))}
                             </select>
-                        </div>
-                    )}
-
-                    {showField("locality") && (
-                        <div>
-                            <label className="mb-2 block text-sm font-medium text-[#11382B]">
-                                Locality
-                            </label>
-
-                            <input
-                                type="text"
-                                placeholder="e.g. Bagbari"
-                                value={location.locality}
-                                onChange={(e) => handleChange("locality", e.target.value)}
-                                className="w-full rounded-lg border border-[#9BD3B6] px-3 py-2.5 text-sm outline-none focus:border-[#0F6848]"
-                            />
                         </div>
                     )}
 

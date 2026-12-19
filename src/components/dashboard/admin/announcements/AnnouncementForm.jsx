@@ -11,7 +11,6 @@ const initialForm = {
     priority: "normal",
     targetLevel: "upazila",
     area: "",
-    locality: "",
     upazila: "",
     district: "",
     division: "",
@@ -62,6 +61,8 @@ const AnnouncementForm = ({
 
     const handleSubmit = (e) => {
         e.preventDefault();
+
+        console.log("Announcement Form Data:", formData);
 
         onSubmit({
             ...formData,
