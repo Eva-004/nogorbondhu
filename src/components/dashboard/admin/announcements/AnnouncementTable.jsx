@@ -3,6 +3,7 @@
 
 import { Table } from "@heroui/react";
 import { Pencil, Trash2 } from "lucide-react";
+import DeleteAnnouncementModal from "./DeleteAnnouncementModal";
 
 const AnnouncementTable = ({
     announcements = [],
@@ -167,13 +168,10 @@ const AnnouncementTable = ({
                                                     <Pencil size={16} />
                                                 </button>
 
-                                                <button
-                                                    onClick={() => onDelete(item)}
-                                                    aria-label="Delete announcement"
-                                                    className="rounded-lg bg-red-50 p-2 text-red-600 transition hover:bg-red-100"
-                                                >
-                                                    <Trash2 size={16} />
-                                                </button>
+                                                <DeleteAnnouncementModal
+                                                    announcement={item}
+                                                    onConfirm={() => onDelete(item._id)}
+                                                />
                                             </div>
                                         </Table.Cell>
                                     </Table.Row>
