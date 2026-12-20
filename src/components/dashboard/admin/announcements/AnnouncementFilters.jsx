@@ -1,9 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
-import { getCategories } from "@/lib/fetchData";
 
 const AnnouncementFilters = ({
     search,
@@ -12,18 +10,8 @@ const AnnouncementFilters = ({
     setCategory,
     status,
     setStatus,
+    categories = [],
 }) => {
-    const [categories, setCategories] = useState([]);
-
-    useEffect(() => {
-        const loadCategories = async () => {
-            const data = await getCategories();
-            setCategories(data);
-        };
-
-        loadCategories();
-    }, []);
-
     return (
         <div className="flex flex-col gap-3 rounded-xl border border-[#9BD3B6] bg-white p-4 sm:flex-row">
             <div className="relative flex-1">

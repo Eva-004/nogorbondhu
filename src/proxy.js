@@ -1,27 +1,35 @@
-import { NextResponse } from 'next/server'
+import { NextResponse } from "next/server";
+import { auth } from "./lib/auth";
 
-import { headers } from 'next/headers'
-import { auth } from './lib/auth';
- 
-// This function can be marked `async` if using `await` inside
 export async function proxy(request) {
-     const session = await auth.api.getSession({
-        headers: await headers() // you need to pass the headers object.
-    })
-   if(!session){
-    const currentPath = request.nextUrl.pathname;
+  const session = await auth.api.getSession({
+    headers: request.headers,
+  });
 
-    const loginUrl = new URL('/login',request.url);
+  if (!session) {
+    const loginUrl = new URL("/login", request.url);
 
-    loginUrl.searchParams.set('redirect',currentPath)
-    
-    return NextResponse.redirect(loginUrl)
-   }
+    loginUrl.searchParams.set(
+      "redirect",
+      request.nextUrl.pathname
+    );
+
+    const response = NextResponse.redirect(loginUrl);
+    response.headers.set("Cache-Control", "no-store");
+
+    return response;
+  }
+
+  const response = NextResponse.next();
+
+  response.headers.set(
+    "Cache-Control",
+    "private, no-store, max-age=0, must-revalidate"
+  );
+
+  return response;
 }
- 
-// Alternatively, you can use a default export:
-// export default function proxy(request) { ... }
- 
+
 export const config = {
-  matcher: ['/dashboard/:path*',"/report-problem",],
-}
+  matcher: ["/dashboard/:path*", "/report-problem"],
+};

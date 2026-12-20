@@ -25,7 +25,8 @@ const Navbar = () => {
     const handleLogOut = async () => {
         await authClient.signOut();
         toast.success('Logout successfully!');
-        router.push('/login');
+        router.replace("/login");
+        router.refresh();
     };
 
     return (
@@ -73,7 +74,7 @@ const Navbar = () => {
                             </li>
                             <li>
                                 <NavLink href="/announcements">
-                                   Announcements
+                                    Announcements
                                 </NavLink>
                             </li>
                             <li>

@@ -12,13 +12,20 @@ const AnnouncementTable = ({
     onDelete,
 }) => {
     const getCategoryName = (category) => {
+        const categoryId =
+            typeof category === "object"
+                ? category?._id || category?.id
+                : category;
+
         const matchedCategory = categories.find(
-            (item) =>
-                item._id === category ||
-                item.categoryName === category
+            (item) => String(item._id) === String(categoryId)
         );
 
-        return matchedCategory?.categoryName || category || "—";
+        return matchedCategory?.categoryName ||
+            (typeof category === "object"
+                ? category?.categoryName
+                : category) ||
+            "—";
     };
 
     const getStatus = (announcement) => {
@@ -58,7 +65,6 @@ const AnnouncementTable = ({
 
         return [
             item.area,
-            item.locality,
             item.upazila,
             item.district,
             item.division,
