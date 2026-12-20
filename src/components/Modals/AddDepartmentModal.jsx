@@ -5,7 +5,7 @@ import { useState } from "react";
 import { HiOutlineBuildingOffice2, HiPlus } from "react-icons/hi2";
 import { toast } from "react-toastify";
 
-export default function AddDepartmentModal() {
+export default function AddDepartmentModal({ onAdded }) {
     const [isOpen, setIsOpen] = useState(false);
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -33,6 +33,7 @@ export default function AddDepartmentModal() {
         else {
             toast.success("Added department successfully!");
             setIsOpen(false);
+            onAdded();
         }
     }
 

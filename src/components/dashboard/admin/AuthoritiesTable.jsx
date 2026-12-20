@@ -2,8 +2,9 @@
 import { Table } from "@heroui/react";
 import Link from "next/link";
 import { HiMagnifyingGlass, HiEye, HiPencilSquare, HiTrash } from "react-icons/hi2";
+import EditAuthorityModal from "./modals/EditAuthorityModal";
 
-export default function AuthoritiesTable({ authorities }) {
+export default function AuthoritiesTable({ authorities, onUpdated }) {
 
   return (
     <div className="space-y-4">
@@ -95,20 +96,18 @@ export default function AuthoritiesTable({ authorities }) {
                     <Table.Cell>
                       <div className="flex items-center gap-3">
                         <Link href={`/dashboard/admin/department-authority-management/authority-details/${item._id}`}>
-                        <button
-                          title="View"
-                          className="text-blue-600 hover:text-blue-800 p-1 transition-colors"
-                        >
-                          <HiEye className="w-4 h-4" />
-                        </button>
+                          <button
+                            title="View"
+                            className="text-blue-600 hover:text-blue-800 p-1 transition-colors"
+                          >
+                            <HiEye className="w-4 h-4" />
+                          </button>
                         </Link>
 
-                        <button
-                          title="Edit"
-                          className="text-amber-600 hover:text-amber-800 p-1 transition-colors"
-                        >
-                          <HiPencilSquare className="w-4 h-4" />
-                        </button>
+                        <EditAuthorityModal
+                          authority={item}
+                          onUpdated={onUpdated}
+                        />
 
                         <button
                           title="Delete"
