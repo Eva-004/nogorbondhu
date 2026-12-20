@@ -10,15 +10,23 @@ const AssignedProblemsPage = async () => {
     const session = await auth.api.getSession({
         headers: await headers(),
     });
+
     const user = session?.user;
-    const allCategories = await getCategories();
-    const allReports = await getReports();
-    const filteredReports = allReports.filter((report) => {
-        const category = allCategories.find(
-        (cat) => cat._id === report.category.id
+
+    const [allCategories, allReports] = await Promise.all([
+        getCategories(),
+        getReports(),
+    ]);
+
+    const departmentCategories = allCategories.filter(
+        (category) => category.departmentId === user?.department
     );
-    return category?.authorityId === user?.authority;
-    });
+
+    const filteredReports = allReports.filter((report) =>
+        departmentCategories.some(
+            (category) => category._id === report.category.id
+        )
+    );
     console.log(filteredReports);
     return (
         <div className="min-h-screen p-4 md:p-6 lg:p-8">

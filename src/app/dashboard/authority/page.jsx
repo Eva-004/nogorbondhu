@@ -16,13 +16,15 @@ export default async function AuthorityDashboard() {
     getReports(),
   ]);
 
-  const assignedReports = allReports.filter((report) => {
-    const category = allCategories.find(
-      (cat) => cat._id === report.category.id
-    );
+  const departmentCategories = allCategories.filter(
+    (category) => category.departmentId === user?.department
+  );
 
-    return category?.authorityId === user?.authority;
-  });
+  const assignedReports = allReports.filter((report) =>
+    departmentCategories.some(
+      (category) => category._id === report.category.id
+    )
+  );
 
   return (
     <DashboardOverview
