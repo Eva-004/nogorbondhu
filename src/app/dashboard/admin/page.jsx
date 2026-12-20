@@ -1,11 +1,16 @@
-import React from 'react';
+import DashboardOverview from "@/components/dashboard/overview/DashboardOverview";
+import { getDashboardData } from "@/lib/fetchData";
 
-const AdminPage = () => {
+export default async function AdminDashboard() {
+    const data = await getDashboardData();
+
     return (
-        <div>
-            admin
-        </div>
+        <DashboardOverview
+            role="admin"
+            reports={data.reports}
+            users={data.users}
+            authorities={data.authorities}
+            departments={data.departments}
+        />
     );
-};
-
-export default AdminPage;
+}
