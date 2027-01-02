@@ -22,10 +22,12 @@ const AssignedProblemsPage = async () => {
         (category) => category.departmentId === user?.department
     );
 
-    const filteredReports = allReports.filter((report) =>
-        departmentCategories.some(
-            (category) => category._id === report.category.id
-        )
+    const filteredReports = allReports.filter(
+        (report) =>
+            report.status !== "resolved" &&
+            departmentCategories.some(
+                (category) => category._id === report.category.id
+            )
     );
     console.log(filteredReports);
     return (
@@ -40,7 +42,7 @@ const AssignedProblemsPage = async () => {
                     </p>
                 </div>
 
-                <ProblemStatCards reports={filteredReports}/>
+                <ProblemStatCards reports={filteredReports} />
 
                 <section className="overflow-hidden rounded-2xl border border-[#E2EBE5] bg-white shadow-sm">
                     <div className="border-b border-[#E8EFEA] p-4 md:p-5">
@@ -78,7 +80,7 @@ const AssignedProblemsPage = async () => {
                         </div>
                     </div>
 
-                    <AssignedProblemsTable reports={filteredReports}/>
+                    <AssignedProblemsTable reports={filteredReports} />
                 </section>
             </div>
         </div>

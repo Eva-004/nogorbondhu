@@ -46,6 +46,41 @@ export const getReport = async (id) => {
     const data = await res.json();
     return data;
 }
+export const searchReports = async (search) => {
+    const res = await fetch(
+        `${process.env.NEXT_PUBLIC_SERVER_URL}/reports/search?search=${encodeURIComponent(search)}`
+    );
+
+    return handleResponse(res);
+};
+export const resolveReport = async (id, data) => {
+    const res = await fetch(
+        `${process.env.NEXT_PUBLIC_SERVER_URL}/reports/${id}/resolve`,
+        {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data),
+        }
+    );
+
+    return handleResponse(res);
+};
+export const uploadImage = async (image) => {
+    const formData = new FormData();
+    formData.append("image", image);
+
+    const res = await fetch(
+        `${process.env.NEXT_PUBLIC_SERVER_URL}/upload-image`,
+        {
+            method: "POST",
+            body: formData,
+        }
+    );
+
+    return handleResponse(res);
+};
 export const getNotifications = async (userId) => {
     const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/notifications/${userId}`);
     const data = await res.json();
