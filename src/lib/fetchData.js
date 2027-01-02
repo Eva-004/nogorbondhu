@@ -81,6 +81,35 @@ export const uploadImage = async (image) => {
 
     return handleResponse(res);
 };
+export const updateReport = async (id, data) => {
+    const res = await fetch(
+        `${process.env.NEXT_PUBLIC_SERVER_URL}/reports/${id}`,
+        {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data),
+        }
+    );
+
+    return handleResponse(res);
+};
+
+export const deleteReport = async (id, userId) => {
+    const res = await fetch(
+        `${process.env.NEXT_PUBLIC_SERVER_URL}/reports/${id}`,
+        {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ userId }),
+        }
+    );
+
+    return handleResponse(res);
+};
 export const getNotifications = async (userId) => {
     const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/notifications/${userId}`);
     const data = await res.json();
