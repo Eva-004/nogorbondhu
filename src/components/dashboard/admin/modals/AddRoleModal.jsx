@@ -15,7 +15,7 @@ const slugify = (value) => {
         .replace(/-+/g, "-");
 };
 
-const AddRoleModal = () => {
+const AddRoleModal = ({ onCreated }) => {
     const [roleName, setRoleName] = useState("");
     const [permissions, setPermissions] = useState([""]);
     const [isOpen, setIsOpen] = useState(false);
@@ -70,6 +70,7 @@ const AddRoleModal = () => {
         setRoleName("");
         setPermissions([""]);
         setIsOpen(false);
+        onCreated?.();
     };
 
     return (
