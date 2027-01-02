@@ -169,13 +169,7 @@ const CommunityVerifyPage = async () => {
                                             </p>
                                         </div>
 
-                                        <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold capitalize ${
-                                            report.status === "resolved"
-                                                ? "bg-[#DDF2E4] text-[#0F6848]"
-                                                : "bg-[#EDF3F0] text-[#52665A]"
-                                        }`}>
-                                            {report.status}
-                                        </span>
+                                        
                                     </div>
 
                                     {/* Report Information */}
@@ -205,7 +199,7 @@ const CommunityVerifyPage = async () => {
 
                                         {/* View Report */}
                                         <Link
-                                            href={`/dashboard/user/community-verify/${report._id}`}
+                                            href={`/reports/${report._id}`}
                                             className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#0F6848] transition hover:gap-3"
                                         >
                                             View Report
